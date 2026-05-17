@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스톱워치</title>
+  <!-- Tailwind CSS CDN: 인터넷에서 스타일을 불러옵니다 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-900 flex items-center justify-center">
+  <!--
+    min-h-screen  → 화면 전체 높이를 채웁니다
+    bg-gray-900   → 배경색을 어두운 회색으로 설정합니다
+    flex items-center justify-center → 카드를 화면 정중앙에 배치합니다
+  -->
+
+  <!-- 스톱워치 카드 -->
+  <div class="bg-gray-800 rounded-3xl shadow-2xl p-12 flex flex-col items-center gap-10">
+    <!--
+      bg-gray-800   → 카드 배경색 (조금 밝은 회색)
+      rounded-3xl   → 모서리를 크게 둥글게 만듭니다
+      shadow-2xl    → 카드에 그림자를 추가해 입체감을 줍니다
+      p-12          → 카드 안쪽 여백 (padding)
+      flex flex-col → 자식 요소들을 세로로 정렬합니다
+      gap-10        → 자식 요소들 사이 간격
+    -->
+
+    <!-- 제목 -->
+    <h1 class="text-gray-400 text-lg font-semibold tracking-widest uppercase">
+      Stopwatch
+    </h1>
+
+    <!-- 시간 표시 영역: 00:00:00 형식으로 보여줍니다 -->
+    <div id="display" class="text-white font-mono text-8xl font-bold tabular-nums">
+      00:00:00
+    </div>
+    <!--
+      font-mono     → 고정폭 글꼴 사용 (숫자가 바뀌어도 레이아웃이 흔들리지 않습니다)
+      text-8xl      → 매우 큰 글자 크기
+      tabular-nums  → 모든 숫자가 같은 너비를 가지도록 합니다
+    -->
+
+    <!-- 버튼 영역: 두 버튼을 가로로 나란히 배치합니다 -->
+    <div class="flex gap-6">
+
+      <!-- 시작 / 일시정지 버튼 -->
+      <button
+        id="startPauseBtn"
+        onclick="toggleStartPause()"
+        class="px-10 py-4 rounded-2xl text-white font-semibold text-lg transition-all duration-200 bg-green-500 hover:bg-green-400 active:scale-95"
+      >
+        시작
+      </button>
+      <!--
+        px-10 py-4       → 버튼 안쪽 가로/세로 여백
+        rounded-2xl      → 버튼 모서리를 둥글게
+        transition-all   → 색 변화 등 모든 변화를 부드럽게 처리
+        duration-200     → 변화 속도 (0.2초)
+        hover:bg-green-400 → 마우스를 올리면 색이 밝아집니다
+        active:scale-95  → 클릭할 때 버튼이 살짝 작아지는 효과
+      -->
+
+      <!-- 리셋 버튼 -->
+      <button
+        onclick="resetTimer()"
+        class="px-10 py-4 rounded-2xl text-white font-semibold text-lg transition-all duration-200 bg-gray-600 hover:bg-gray-500 active:scale-95"
+      >
+        리셋
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    // ─── 상태 변수 ─────────────────────────────────────────────
+    let isRunning = false;   // 현재 스톱워치가 실행 중인지 여부
+    let startTime = 0;       // 타이머가 시작된 시각 (밀리초)
+    let elapsedTime = 0;     // 지금까지 경과된 시간 (밀리초)
+    let animationId = null;  // requestAnimationFrame의 ID (취소할 때 필요)
+
+    // ─── 화면에 보이는 요소 가져오기 ──────────────────────────
+    const display = document.getElementById('display');
+    const startPauseBtn = document.getElementById('startPauseBtn');
+
+    // ─── 시간을 00:00:00 형식의 문자열로 변환하는 함수 ────────
+    function formatTime(ms) {
+      // ms(밀리초)를 시/분/초로 나눕니다
+      // 1초 = 1000ms, 1분 = 60초, 1시간 = 60분
+      const totalSeconds = Math.floor(ms / 1000);
+      const hours   = Math.floor(totalSeconds / 3600);        // 시간
+      const minutes = Math.floor((totalSeconds % 3600) / 60); // 분
+      const seconds = totalSeconds % 60;                       // 초
+
+      // String().padStart(2, '0') → 한 자리 숫자 앞에 '0'을 붙입니다
+      // 예: 5 → "05", 12 → "12"
+      const hh = String(hours).padStart(2, '0');
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    // ─── 매 프레임마다 시간을 계산하고 화면을 갱신하는 함수 ──
+    function tick() {
+      // 현재 시각에서 시작 시각을 빼면 경과 시간이 나옵니다
+      // 일시정지 전 이미 경과된 시간(elapsedTime)도 더해줍니다
+      const now = Date.now();
+      const current = elapsedTime + (now - startTime);
+
+      // 계산된 시간을 화면에 표시합니다
+      display.textContent = formatTime(current);
+
+      // 다음 프레임에도 이 함수를 반복 호출합니다
+      // (마치 애니메이션처럼 계속 갱신됩니다)
+      animationId = requestAnimationFrame(tick);
+    }
+
+    // ─── 시작 / 일시정지 버튼을 눌렀을 때 실행되는 함수 ──────
+    function toggleStartPause() {
+      if (!isRunning) {
+        // ── 시작 ──
+        isRunning = true;
+        startTime = Date.now(); // 현재 시각을 기록합니다
+        animationId = requestAnimationFrame(tick); // 타이머 시작
+
+        // 버튼 텍스트와 색상을 바꿉니다
+        startPauseBtn.textContent = '일시정지';
+        startPauseBtn.classList.replace('bg-green-500', 'bg-yellow-500');
+        startPauseBtn.classList.replace('hover:bg-green-400', 'hover:bg-yellow-400');
+
+      } else {
+        // ── 일시정지 ──
+        isRunning = false;
+
+        // 지금까지 경과된 시간을 저장합니다 (다음 시작 때 이어가기 위해)
+        elapsedTime += Date.now() - startTime;
+
+        // 화면 갱신을 멈춥니다
+        cancelAnimationFrame(animationId);
+
+        // 버튼 텍스트와 색상을 원래대로 돌립니다
+        startPauseBtn.textContent = '시작';
+        startPauseBtn.classList.replace('bg-yellow-500', 'bg-green-500');
+        startPauseBtn.classList.replace('hover:bg-yellow-400', 'hover:bg-green-400');
+      }
+    }
+
+    // ─── 리셋 버튼을 눌렀을 때 실행되는 함수 ─────────────────
+    function resetTimer() {
+      // 실행 중이라면 타이머를 먼저 멈춥니다
+      isRunning = false;
+      cancelAnimationFrame(animationId);
+
+      // 모든 상태를 초기값으로 되돌립니다
+      elapsedTime = 0;
+      startTime = 0;
+
+      // 화면을 00:00:00으로 되돌립니다
+      display.textContent = '00:00:00';
+
+      // 버튼도 '시작' 상태로 되돌립니다
+      startPauseBtn.textContent = '시작';
+      startPauseBtn.classList.remove('bg-yellow-500', 'hover:bg-yellow-400');
+      startPauseBtn.classList.add('bg-green-500', 'hover:bg-green-400');
+    }
+  </script>
+
+</body>
+</html>

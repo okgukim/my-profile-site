@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김재환 | AI/ML 엔지니어</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#0f172a',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+            'typing': 'typing 2.5s steps(10, end) forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+
+    /* Grid background */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(99,102,241,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Glow effects */
+    .glow-indigo { box-shadow: 0 0 60px rgba(99,102,241,0.3); }
+    .glow-blue   { box-shadow: 0 0 40px rgba(59,130,246,0.25); }
+    .text-gradient {
+      background: linear-gradient(135deg, #6366f1, #3b82f6, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(99,102,241,0.2);
+    }
+
+    /* Scroll fade-in */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typing cursor */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+      color: #6366f1;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Nav active */
+    .nav-link.active { color: #6366f1; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 3px; }
+
+    /* Mobile menu */
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    #mobile-menu.open { max-height: 300px; }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center text-white font-bold text-sm glow-indigo group-hover:scale-105 transition-transform">
+          JH
+        </div>
+        <span class="font-semibold text-slate-200 hidden sm:block">김재환</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="#about"    class="nav-link text-slate-400 hover:text-indigo-400 transition-colors text-sm font-medium">About</a></li>
+        <li><a href="#skills"   class="nav-link text-slate-400 hover:text-indigo-400 transition-colors text-sm font-medium">Skills</a></li>
+        <li><a href="#projects" class="nav-link text-slate-400 hover:text-indigo-400 transition-colors text-sm font-medium">Projects</a></li>
+        <li><a href="#contact"  class="nav-link text-slate-400 hover:text-indigo-400 transition-colors text-sm font-medium">Contact</a></li>
+        <li>
+          <a href="#contact" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg transition-colors">
+            연락하기
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Hamburger -->
+      <button id="hamburger" class="md:hidden text-slate-400 hover:text-white" aria-label="메뉴 열기">
+        <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-slate-900/95 backdrop-blur-sm border-t border-slate-800">
+      <ul class="px-6 py-4 flex flex-col gap-4">
+        <li><a href="#about"    class="mobile-nav text-slate-300 hover:text-indigo-400 transition-colors block text-sm font-medium">About</a></li>
+        <li><a href="#skills"   class="mobile-nav text-slate-300 hover:text-indigo-400 transition-colors block text-sm font-medium">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav text-slate-300 hover:text-indigo-400 transition-colors block text-sm font-medium">Projects</a></li>
+        <li><a href="#contact"  class="mobile-nav text-slate-300 hover:text-indigo-400 transition-colors block text-sm font-medium">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background glow blobs -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 right-1/3 w-48 h-48 bg-emerald-500/8 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <p class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-4 opacity-0 animate-[fadeInUp_0.5s_ease_0.1s_forwards]">
+        안녕하세요, 저는
+      </p>
+      <h1 class="text-6xl sm:text-7xl md:text-8xl font-black mb-4 opacity-0 animate-[fadeInUp_0.5s_ease_0.3s_forwards]">
+        <span class="text-gradient">김재환</span>
+      </h1>
+      <h2 class="text-2xl sm:text-3xl font-semibold text-slate-300 mb-6 opacity-0 animate-[fadeInUp_0.5s_ease_0.5s_forwards]">
+        <span id="typing-text" class="typing-cursor"></span>
+      </h2>
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed mb-10 opacity-0 animate-[fadeInUp_0.5s_ease_0.7s_forwards]">
+        머신러닝과 딥러닝을 활용해 복잡한 문제를 해결하는 AI/ML 엔지니어입니다.<br/>
+        데이터에서 인사이트를 발굴하고, 실용적인 AI 솔루션을 만드는 것을 좋아합니다.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center opacity-0 animate-[fadeInUp_0.5s_ease_0.9s_forwards]">
+        <a href="#projects" class="px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 glow-indigo">
+          프로젝트 보기
+        </a>
+        <a href="#contact" class="px-8 py-3.5 border border-slate-600 hover:border-indigo-500 text-slate-300 hover:text-indigo-400 font-semibold rounded-xl transition-all duration-300 hover:scale-105">
+          연락하기
+        </a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-0 animate-[fadeInUp_0.5s_ease_1.2s_forwards]">
+        <div class="w-6 h-10 border-2 border-slate-600 rounded-full flex justify-center pt-2">
+          <div class="w-1 h-3 bg-indigo-400 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal">
+        <p class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-2">About Me</p>
+        <h2 class="text-4xl font-bold mb-16">소개</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+        <!-- Avatar Card -->
+        <div class="flex justify-center">
+          <div class="relative">
+            <div class="w-64 h-64 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-500 to-emerald-500 p-1 glow-indigo">
+              <div class="w-full h-full rounded-2xl bg-slate-900 flex items-center justify-center">
+                <div class="text-center">
+                  <div class="text-7xl font-black text-gradient mb-2">JH</div>
+                  <div class="text-slate-400 text-sm">김재환</div>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badges -->
+            <div class="absolute -top-3 -right-3 bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-full">AI/ML</div>
+            <div class="absolute -bottom-3 -left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-full">Engineer</div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div>
+          <p class="text-slate-300 text-lg leading-relaxed mb-6">
+            안녕하세요! 저는 <span class="text-indigo-400 font-semibold">AI/ML 엔지니어 김재환</span>입니다.
+            머신러닝과 딥러닝 기술을 활용해 실제 문제를 해결하는 데 열정을 가지고 있습니다.
+          </p>
+          <p class="text-slate-400 leading-relaxed mb-8">
+            컴퓨터 비전, 자연어 처리, 데이터 분석 등 다양한 AI 분야에서 경험을 쌓았으며,
+            최신 딥러닝 기술을 프로덕션 환경에 적용하는 것을 좋아합니다.
+          </p>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-center">
+              <div class="text-2xl font-bold text-indigo-400">3+</div>
+              <div class="text-slate-400 text-xs mt-1">년 경력</div>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-center">
+              <div class="text-2xl font-bold text-blue-400">10+</div>
+              <div class="text-slate-400 text-xs mt-1">프로젝트</div>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-center">
+              <div class="text-2xl font-bold text-emerald-400">5+</div>
+              <div class="text-slate-400 text-xs mt-1">논문/발표</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="py-24 px-6 bg-slate-900/40">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal">
+        <p class="text-blue-400 text-sm font-semibold tracking-widest uppercase mb-2">Tech Stack</p>
+        <h2 class="text-4xl font-bold mb-16">기술 스택</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 reveal">
+        <!-- AI/ML -->
+        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-200">AI / ML</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs rounded-lg font-medium">Python</span>
+            <span class="px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs rounded-lg font-medium">TensorFlow</span>
+            <span class="px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs rounded-lg font-medium">PyTorch</span>
+            <span class="px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs rounded-lg font-medium">Scikit-learn</span>
+            <span class="px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs rounded-lg font-medium">Hugging Face</span>
+            <span class="px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs rounded-lg font-medium">OpenCV</span>
+          </div>
+        </div>
+
+        <!-- Backend & Infra -->
+        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-200">Backend & Infra</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs rounded-lg font-medium">FastAPI</span>
+            <span class="px-3 py-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs rounded-lg font-medium">Docker</span>
+            <span class="px-3 py-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs rounded-lg font-medium">AWS</span>
+            <span class="px-3 py-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs rounded-lg font-medium">PostgreSQL</span>
+            <span class="px-3 py-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs rounded-lg font-medium">Redis</span>
+            <span class="px-3 py-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs rounded-lg font-medium">Kubernetes</span>
+          </div>
+        </div>
+
+        <!-- Tools & Data -->
+        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-slate-200">Tools & Data</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg font-medium">Jupyter</span>
+            <span class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg font-medium">Pandas</span>
+            <span class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg font-medium">NumPy</span>
+            <span class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg font-medium">Matplotlib</span>
+            <span class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg font-medium">Git</span>
+            <span class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs rounded-lg font-medium">Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal">
+        <p class="text-emerald-400 text-sm font-semibold tracking-widest uppercase mb-2">Portfolio</p>
+        <h2 class="text-4xl font-bold mb-4">프로젝트</h2>
+        <p class="text-slate-400 mb-16">주요 프로젝트 및 작업물입니다.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+
+        <!-- Project 1 -->
+        <article class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 card-hover flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <span class="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-full font-medium">Computer Vision</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">AI 이미지 분류 모델</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            ResNet-50 기반의 딥러닝 이미지 분류 시스템. 전이학습과 데이터 증강 기법을 활용해 94%의 분류 정확도를 달성했습니다.
+          </p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">PyTorch</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">ResNet</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">FastAPI</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">Docker</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="flex-1 text-center py-2 border border-slate-600 hover:border-indigo-500 text-slate-300 hover:text-indigo-400 text-sm rounded-lg transition-colors">
+              GitHub
+            </a>
+            <a href="#" class="flex-1 text-center py-2 bg-indigo-600/80 hover:bg-indigo-600 text-white text-sm rounded-lg transition-colors">
+              Demo
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 card-hover flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+              <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+              </svg>
+            </div>
+            <span class="text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2.5 py-1 rounded-full font-medium">NLP</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">자연어 처리 챗봇</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            LLM 기반의 한국어 대화형 AI 어시스턴트. RAG 아키텍처를 활용해 도메인 특화 지식을 효율적으로 검색하고 답변을 생성합니다.
+          </p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">Hugging Face</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">LangChain</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">FastAPI</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">Redis</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="flex-1 text-center py-2 border border-slate-600 hover:border-blue-500 text-slate-300 hover:text-blue-400 text-sm rounded-lg transition-colors">
+              GitHub
+            </a>
+            <a href="#" class="flex-1 text-center py-2 bg-blue-600/80 hover:bg-blue-600 text-white text-sm rounded-lg transition-colors">
+              Demo
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 card-hover flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+              <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full font-medium">MLOps</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">실시간 데이터 대시보드</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            머신러닝 모델 성능을 실시간으로 모니터링하는 MLOps 플랫폼. 드리프트 감지, 성능 지표 시각화, 자동 알림 기능을 제공합니다.
+          </p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">Python</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">Grafana</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">Prometheus</span>
+            <span class="text-xs text-slate-400 bg-slate-700/60 px-2 py-1 rounded">AWS</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="flex-1 text-center py-2 border border-slate-600 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 text-sm rounded-lg transition-colors">
+              GitHub
+            </a>
+            <a href="#" class="flex-1 text-center py-2 bg-emerald-600/80 hover:bg-emerald-600 text-white text-sm rounded-lg transition-colors">
+              Demo
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="py-24 px-6 bg-slate-900/40">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-2">Contact</p>
+        <h2 class="text-4xl font-bold mb-4">연락하기</h2>
+        <p class="text-slate-400 mb-12 text-lg">
+          새로운 기회나 협업에 대해 이야기 나누고 싶으시다면 언제든지 연락주세요.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <!-- Contact Card -->
+        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-10 glow-blue">
+          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <!-- Email -->
+            <a href="mailto:okgukim@gmail.com"
+               class="flex items-center gap-3 px-6 py-4 bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/40 hover:border-indigo-500 rounded-xl transition-all duration-300 group">
+              <svg class="w-5 h-5 text-indigo-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span class="text-slate-200 font-medium">okgukim@gmail.com</span>
+            </a>
+            <!-- GitHub -->
+            <a href="https://github.com" target="_blank" rel="noopener"
+               class="flex items-center gap-3 px-6 py-4 bg-slate-700/50 hover:bg-slate-700 border border-slate-600 hover:border-slate-500 rounded-xl transition-all duration-300 group">
+              <svg class="w-5 h-5 text-slate-400 group-hover:text-white group-hover:scale-110 transition-all" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <span class="text-slate-300 group-hover:text-white font-medium transition-colors">GitHub</span>
+            </a>
+          </div>
+
+          <div class="border-t border-slate-700 pt-8">
+            <p class="text-slate-500 text-sm">
+              © 2026 김재환. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ── Typing animation ──
+    const roles = ['AI/ML 엔지니어', '딥러닝 연구자', '데이터 사이언티스트'];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function type() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typingEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(type, 2000);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(type, deleting ? 60 : 100);
+    }
+    setTimeout(type, 1200);
+
+    // ── Navbar: scroll background ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('bg-slate-950/90', 'backdrop-blur-md', 'border-b', 'border-slate-800/50', 'shadow-lg');
+      } else {
+        navbar.classList.remove('bg-slate-950/90', 'backdrop-blur-md', 'border-b', 'border-slate-800/50', 'shadow-lg');
+      }
+    });
+
+    // ── Mobile menu toggle ──
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen   = document.getElementById('icon-open');
+    const iconClose  = document.getElementById('icon-close');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // ── Scroll spy ──
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-link');
+
+    const spyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => spyObserver.observe(s));
+
+    // ── Scroll reveal ──
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
