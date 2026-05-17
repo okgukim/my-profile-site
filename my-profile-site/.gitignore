@@ -1,0 +1,33 @@
+# OS에서 자동 생성되는 파일들 (맥, 윈도우, 리눅스)
+.DS_Store          # 맥의 폴더 설정 파일
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db        # 윈도우 썸네일 캐시
+Thumbs.db          # 윈도우 썸네일 캐시
+
+# 에디터 설정 파일들 (내 컴퓨터에만 있는 설정이라 공유 불필요)
+.vscode/           # VS Code 설정
+.idea/             # IntelliJ/WebStorm 설정
+*.swp              # Vim 임시 파일
+*.swo              # Vim 임시 파일
+*~                 # 백업 파일
+
+# 환경 변수 파일 (비밀번호, API 키 등이 담겨 있어서 절대 올리면 안 됨!)
+.env
+.env.local
+.env.*.local
+
+# Node.js 관련 (나중에 npm을 쓰게 될 경우를 대비)
+node_modules/      # 라이브러리 폴더 (용량이 엄청 커서 제외)
+npm-debug.log*     # npm 오류 로그
+yarn-error.log*    # yarn 오류 로그
+
+# 빌드 결과물 (자동 생성되는 파일이라 원본 코드만 관리하면 됨)
+dist/
+build/
+
+# 임시 파일들
+*.log              # 로그 파일
+*.tmp              # 임시 파일
